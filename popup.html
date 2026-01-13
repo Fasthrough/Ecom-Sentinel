@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>E-Com Sentinel</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <img src="icon128.png" alt="Logo" class="logo">
+      <span class="brand-name">E-COM SENTINEL</span>
+    </div>
+    
+    <div class="header-controls">
+      
+      <!-- Terms & Conditions Button -->
+      <button id="btn-terms-conditions" class="icon-btn-header" title="Terms & Conditions">📜</button>
+      
+      <!-- Master Switch -->
+      <label class="switch-container">
+        <input type="checkbox" id="master-switch" checked>
+        <span class="switch-slider"></span>
+      </label>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- VIEW: DISABLED -->
+    <div id="view-disabled" class="view hidden">
+      <div class="center-content">
+        <div class="emoji-icon-large">😴</div>
+        <h2>Sentinel is Sleeping</h2>
+        <p>Turn on the switch above to wake me up!</p>
+      </div>
+    </div>
+
+    <!-- VIEW: LOADING -->
+    <div id="view-loading" class="view hidden">
+      <div class="center-content">
+        <div class="spinner"></div>
+        <p class="animate-pulse">Analyzing Product...</p>
+      </div>
+    </div>
+
+    <!-- VIEW: IDLE -->
+    <div id="view-idle" class="view hidden">
+      <div class="center-content">
+        <div class="emoji-icon-large">🛍️</div>
+        <h2>No Product Found</h2>
+        <p>Go to a Shopee product page to see the magic.</p>
+      </div>
+    </div>
+
+    <!-- VIEW: DASHBOARD -->
+    <div id="view-dashboard" class="view hidden">
+      <div class="score-container">
+        <div class="ring-wrapper">
+          <svg class="progress-ring" width="140" height="140">
+            <circle class="ring-bg" stroke-width="12" r="60" cx="70" cy="70"/>
+            <circle class="ring-fill" id="score-ring" stroke-width="12" r="60" cx="70" cy="70"/>
+          </svg>
+          <div class="score-inner">
+            <span id="trust-score-val">--</span>
+            <small>TRUST SCORE</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="verdict-box">
+        <span id="risk-badge" class="risk-pill">--</span>
+        <p id="verdict-summary">Analysis Complete</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-label">⭐ RATING</span>
+          <span class="stat-value" id="shopee-rating">--</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">📝 REVIEWS</span>
+          <span class="stat-value" id="total-reviews">--</span>
+        </div>
+      </div>
+
+      <button id="btn-go-findings" class="action-btn">
+        See Analysis Summary
+        <span class="arrow">👉</span>
+      </button>
+    </div>
+
+    <!-- VIEW: FINDINGS -->
+    <div id="view-findings" class="view hidden">
+      <div class="sub-header">
+        <button id="btn-back" class="icon-btn">🔙</button>
+        <h3>Analysis Summary</h3>
+        <div style="width: 24px;"></div>
+      </div>
+      <div class="findings-container">
+        
+        <!-- Summary Section -->
+        <div id="summary-section" class="summary-container">
+          <h4>Summary of 1-Star Reviews</h4>
+          <p id="summary-text" class="summary-text">No summary available.</p>
+          <div class="sentiment-label">
+            Sentiment in 1-star reviews: <span id="sentiment-text">N/A</span>
+          </div>
+          <h5>Top 3 Issues Identified</h5>
+        
+          <div id="top-issues-chart" class="bar-chart-container">
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW: TERMS & CONDITIONS -->
+    <div id="view-terms-conditions" class="view hidden">
+      <div class="sub-header">
+        <button id="btn-back-terms" class="icon-btn">🔙</button>
+        <h3>Terms & Conditions</h3>
+        <div style="width: 24px;"></div> 
+      </div>
+      <div class="terms-content-container">
+        <h4>E-Com Sentinel Data Privacy Statement</h4>
+        <p>E-Com Sentinel is committed to protecting your privacy and enhancing your online shopping safety. This extension operates with the highest regard for user data security and confidentiality, aligning with the principles of the Republic Act No. 10173, the Data Privacy Act of 2012.</p>
+        <ul>
+          <li><strong>No Personal Data Collection:</strong> We do not collect, store, transmit, or process any Personally Identifiable Information (PII) from our users. This includes your name, email, or any account credentials.</li>
+          <li><strong>Public Data Only:</strong> Our analysis is performed exclusively on publicly visible product review data available on Shopee product pages. We do not access your private account information or any non-public data.</li>
+          <li><strong>Client-Side Processing:</strong> All core functionality runs locally within your browser. No data is sent to a central server operated by the researchers.</li>
+          <li><strong>AI API Interaction:</strong> The extension communicates with the Google Gemini API for review analysis. Only the text of the public reviews is sent for processing, and no user-identifiable data is included in these requests.</li>
+          <li><strong>No Tracking or Advertising:</strong> E-Com Sentinel does not incorporate any user tracking, analytics, or advertising mechanisms. Our sole purpose is to provide risk intelligence.</li>
+          <li><strong>Voluntary Use:</strong> Your use of this extension is entirely voluntary. By installing and enabling E-Com Sentinel, you consent to the analysis of publicly available Shopee review data as described in this statement.</li>
+        </ul>
+        <p>Your trust is paramount. E-Com Sentinel is designed to enhance your online shopping safety while fully respecting your privacy.</p>
+      </div>
+    </div>
+
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

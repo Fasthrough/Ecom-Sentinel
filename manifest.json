@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "E-Com Sentinel",
+  "version": "1.0",
+  "description": "Analyzes Shopee reviews using AI to detect potential risks.",
+  "icons": { "16": "icon16.png",
+           "48": "icon48.png",
+          "128": "icon128.png" },
+          
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "runtime",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.shopee.ph/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://static.mc*.miui.com/*",
+    "https://translate.googleapis.com/*",
+    "https://connect.facebook.net/*",
+    "https://images.uc.cn/*",
+    "https://g.alicdn.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'",
+    "sandbox": "sandbox allow-scripts allow-forms allow-popups allow-modals; script-src 'self' 'unsafe-inline' 'unsafe-eval'; child-src 'self'"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.shopee.ph/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page-context-script.js"],
+      "matches": ["*://*.shopee.ph/*", "<all_urls>"]
+    }
+  ]
+}
