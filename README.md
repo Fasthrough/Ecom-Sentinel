@@ -63,19 +63,6 @@ The extension is now ready to use.
 3.  A banner will appear at the top of the page showing the risk level, a short summary, and the Trust Score.
 4.  Click the extension icon in the Chrome toolbar to open the popup for detailed analytics.
 
-## 📁 Project Structure
-e-com-sentinel/
-├── background.js # Background script for AI analysis and data processing
-├── content.js # Content script for page interaction and UI updates
-├── page-context-script.js # Script injected into the page context to fetch reviews
-├── popup.html # Popup UI structure
-├── popup.js # Popup UI logic
-├── popup.css # Popup UI styling
-├── manifest.json # Extension configuration
-├── icon128.png # Extension icon
-├── .gitignore # Files to ignore for Git
-└── README.md # This file
-
 
 
 ## 🚀 How It Works
